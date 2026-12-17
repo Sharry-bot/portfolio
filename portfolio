@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品集 | 你的名字</title><!-- ✏️ 真名（给HR看的可以用真名） -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #0a0e1a;
+      color: #d8e1f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: .25;
+    }
+
+    body::before {
+      width: 500px;
+      height: 500px;
+      background: #00d4ff;
+      top: -150px;
+      left: -150px;
+    }
+
+    body::after {
+      width: 500px;
+      height: 500px;
+      background: #ff2d95;
+      bottom: -150px;
+      right: -150px;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      to {
+        transform: translate(-80px, -60px);
+      }
+    }
+
+    a {
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 14, 26, .7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 212, 255, .15);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-size: 20px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #00d4ff, #ff2d95);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav a.nav-link {
+      color: #8fa3c0;
+      margin-left: 20px;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    nav a.nav-link:hover,
+    nav a.nav-link.active {
+      color: #00d4ff;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 50px 24px;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #00d4ff, #8b5cf6, #ff2d95);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .page-sub {
+      text-align: center;
+      color: #8fa3c0;
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    /* 分类筛选 */
+    .filters {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .filters button {
+      margin: 0 8px;
+      padding: 8px 22px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid rgba(0, 212, 255, .3);
+      color: #8fa3c0;
+      transition: .3s;
+    }
+
+    .filters button:hover,
+    .filters button.active {
+      background: linear-gradient(90deg, #00d4ff, #ff2d95);
+      color: #0a0e1a;
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(0, 212, 255, .4);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(0, 212, 255, .15);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      transition: .3s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 45, 149, .5);
+      box-shadow: 0 8px 30px rgba(255, 45, 149, .15);
+    }
+
+    .cover {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, .25), rgba(255, 45, 149, .25));
+    }
+
+    .work-card .info {
+      padding: 20px;
+    }
+
+    .work-card h3 {
+      font-size: 17px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .work-card p {
+      font-size: 13px;
+      color: #8fa3c0;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tags span {
+      display: inline-block;
+      padding: 3px 12px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      background: rgba(0, 212, 255, .1);
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, .25);
+    }
+
+    .read-btn {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      background: linear-gradient(90deg, rgba(0, 212, 255, .15), rgba(255, 45, 149, .15));
+      border: 1px solid rgba(0, 212, 255, .3);
+      color: #00d4ff;
+      transition: .3s;
+    }
+
+    .read-btn:hover {
+      background: linear-gradient(90deg, #00d4ff, #ff2d95);
+      color: #0a0e1a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 13px;
+      color: #5b6b85;
+      border-top: 1px solid rgba(0, 212, 255, .1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">NAME · 作品集</div><!-- ✏️ 你的名字 -->
+    <div><a class="nav-link active" href="index.html">← 返回简历</a></div>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">专业作品集</h1>
+    <p class="page-sub">游戏拆解 · 文案策划 · PPT制作 · 3D建模</p><!-- ✏️ 按实际方向改 -->
+
+    <div class="filters">
+      <button class="active" onclick="filterWorks('all',this)">全部</button>
+      <button onclick="filterWorks('game',this)">游戏拆解</button>
+      <button onclick="filterWorks('copy',this)">文案策划</button>
+      <button onclick="filterWorks('ppt',this)">PPT模板</button>
+      <button onclick="filterWorks('model',this)">3D建模</button>
+    </div>
+
+    <div class="grid" id="worksGrid">
+
+      <!-- ===== ✏️ 游戏拆解示例卡：复制整个 work-card 块即可新增 ===== -->
+      <div class="work-card" data-type="game">
+        <div class="cover">🎮</div>
+        <!-- ✏️ 以后换成项目截图：<img src="images/xxx.png" style="width:100%;height:100%;object-fit:cover"> -->
+        <div class="info">
+          <h3>《游戏名》系统拆解分析</h3><!-- ✏️ 标题 -->
+          <p>这里写项目简介：拆解了该游戏的XX系统，分析了XX设计思路，输出XX字分析报告。</p><!-- ✏️ 简介 -->
+          <div class="tags"><span>游戏拆解</span><span>系统分析</span><span>XX千字报告</span></div>
+          <!-- ✏️ 链接：可以指向你的在线文档（腾讯文档/飞书），或本地作品页 -->
+          <a class="read-btn" href="detail.html?cat=game">查看详情 →</a>
+        </div>
+      </div>
+
+      <!-- ===== ✏️ 文案策划示例卡 ===== -->
+      <div class="work-card" data-type="copy">
+        <div class="cover">✍️</div>
+        <div class="info">
+          <h3>XX活动文案策划案</h3>
+          <p>为XX活动撰写的完整文案方案，包含活动主题、传播slogan、社媒文案等。</p>
+          <div class="tags"><span>文案策划</span><span>活动方案</span></div>
+          <a class="read-btn" href="detail.html?cat=copy">查看详情 →</a>
+        </div>
+      </div>
+
+      <!-- ===== ✏️ PPT模板示例卡 ===== -->
+      <div class="work-card" data-type="ppt">
+        <div class="cover">📊</div>
+        <div class="info">
+          <h3>XX风格 PPT模板</h3>
+          <p>XX页原创模板设计，包含封面页、目录页、图表页、结尾页等版式。</p>
+          <div class="tags"><span>PPT制作</span><span>模板设计</span></div>
+          <a class="read-btn" href="detail.html?cat=ppt">查看详情 →</a>
+        </div>
+      </div>
+
+      <!-- ===== ✏️ 建模示例卡（预留）===== -->
+      <div class="work-card" data-type="model">
+        <div class="cover">🧊</div>
+        <div class="info">
+          <h3>3D建模作品 · 占位标题</h3>
+          <p>学会建模后放作品图和介绍。可以链接到你的B站/ArtStation主页，或本地展示页。</p>
+          <div class="tags"><span>3D建模</span><span>Blender</span></div>
+          <a class="read-btn" href="detail.html?cat=model">查看详情 →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>© 2026 你的名字</footer>
+
+  <script>
+    function filterWorks(type, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(card => {
+        card.style.display = (type === 'all' || card.dataset.type === type) ? '' : 'none';
+      });
+    }
+  </script>
+
+</body>
+
+</html>
