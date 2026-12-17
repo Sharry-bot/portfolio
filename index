@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品详情</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #0a0e1a;
+      color: #d8e1f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: .25;
+    }
+
+    body::before {
+      width: 500px;
+      height: 500px;
+      background: #00d4ff;
+      top: -150px;
+      left: -150px;
+    }
+
+    body::after {
+      width: 500px;
+      height: 500px;
+      background: #ff2d95;
+      bottom: -150px;
+      right: -150px;
+    }
+
+    a {
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 14, 26, .7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 212, 255, .15);
+      padding: 16px 24px;
+    }
+
+    nav a {
+      color: #8fa3c0;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #00d4ff;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 50px 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #00d4ff, #ff2d95);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .page-sub {
+      color: #8fa3c0;
+      font-size: 14px;
+      margin-bottom: 44px;
+    }
+
+    .sec-title {
+      font-size: 19px;
+      color: #fff;
+      margin: 44px 0 18px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .sec-title::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 4px;
+      border-radius: 2px;
+      background: linear-gradient(#00d4ff, #ff2d95);
+    }
+
+    .sec-title .hint {
+      font-size: 12px;
+      color: #5b6b85;
+      font-weight: normal;
+      margin-left: 12px;
+    }
+
+    /* 图片网格 */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .img-item {
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid rgba(0, 212, 255, .2);
+      background: linear-gradient(135deg, rgba(0, 212, 255, .15), rgba(255, 45, 149, .15));
+      aspect-ratio: 16/10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: .3s;
+    }
+
+    .img-item:hover {
+      transform: translateY(-4px);
+      border-color: #ff2d95;
+      box-shadow: 0 6px 20px rgba(255, 45, 149, .2);
+    }
+
+    .img-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .img-item .icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .img-item .cap {
+      font-size: 12px;
+      color: #8fa3c0;
+      padding: 0 10px;
+      text-align: center;
+    }
+
+    /* 视频卡片 */
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .video-item {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 45, 149, .25);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .video-item:hover {
+      border-color: #ff2d95;
+      box-shadow: 0 0 20px rgba(255, 45, 149, .15);
+      transform: translateY(-4px);
+    }
+
+    .video-item .vcover {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, .15), rgba(255, 45, 149, .2));
+    }
+
+    .video-item .vinfo {
+      padding: 14px;
+    }
+
+    .video-item h4 {
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .video-item a {
+      display: block;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      border: 1px solid rgba(0, 212, 255, .35);
+      color: #00d4ff;
+      transition: .3s;
+    }
+
+    .video-item a:hover {
+      background: #00d4ff;
+      color: #0a0e1a;
+    }
+
+    /* 文档/下载列表 */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(0, 212, 255, .15);
+      transition: .3s;
+    }
+
+    .file-item:hover {
+      border-color: rgba(255, 45, 149, .5);
+      transform: translateX(4px);
+    }
+
+    .file-item .fname {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #d8e1f0;
+    }
+
+    .file-item .fname .fico {
+      font-size: 20px;
+    }
+
+    .file-item .fname small {
+      display: block;
+      color: #5b6b85;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .file-item .fbtn {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: 16px;
+      font-size: 13px;
+      border: 1px solid rgba(0, 212, 255, .35);
+      color: #00d4ff;
+      transition: .3s;
+    }
+
+    .file-item .fbtn:hover {
+      background: linear-gradient(90deg, #00d4ff, #ff2d95);
+      color: #0a0e1a;
+      border-color: transparent;
+    }
+
+    /* 图片放大预览层 */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      cursor: zoom-out;
+    }
+
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 13px;
+      color: #5b6b85;
+      border-top: 1px solid rgba(0, 212, 255, .1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="javascript:history.back()">← 返回上一页</a>
+    <a href="portfolio.html" style="margin-left:20px">作品集</a>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title" id="pageTitle"></h1>
+    <p class="page-sub" id="pageSub"></p>
+    <div id="content"></div>
+  </div>
+  <footer>© 2026 你的名字</footer><!-- ✏️ 名字 -->
+
+  <div id="lightbox" onclick="this.style.display='none'"><img id="lbImg"></div>
+
+  <script>
+    // ============================================================
+    // ✏️ 作品数据区（唯一需要维护的地方！）
+    //
+    // 每个分类是一个数据块，页面根据网址 ?cat=xxx 显示对应块
+    //
+    // 图片占位写法：  {type:"img",  cap:"图片说明", src:""}   ← src 填本地路径如 "images/1.jpg" 或在线图片链接
+    // 视频占位写法：  {type:"video", title:"视频标题", src:""} ← src 填B站等视频链接
+    // 在线文档写法：  {type:"doc",  name:"文档名", desc:"说明", src:""} ← src 填腾讯文档/飞书链接
+    // 本地文件写法：  {type:"file", name:"文件名", desc:"说明", src:""} ← src 填本地路径如 "files/xxx.pdf"（可下载）
+    //
+    // ★ 新增作品类型：复制一个分类块，改 key 和内容，再在 portfolio.html 加一张卡片即可
+    // ============================================================
+
+    const CATALOG = {
+
+      /* ============ ✏️ 游戏拆解 ============ */
+      "game": {
+        title: "游戏拆解分析",
+        sub: "系统拆解 · 玩法分析 · 竞品研究",
+        blocks: [
+          {
+            name: "拆解配图 / 截图", items: [
+              { type: "img", cap: "图片占位①：游戏界面截图", src: "" },
+              { type: "img", cap: "图片占位②：系统流程图", src: "" },
+              { type: "img", cap: "图片占位③：数值/关卡设计", src: "" },
+              { type: "img", cap: "图片占位④：竞品对比图", src: "" },
+              { type: "img", cap: "图片占位⑤：分析图表", src: "" },
+            ]
+          },
+          {
+            name: "拆解报告文档", items: [
+              { type: "doc", name: "文档占位①：XX游戏系统拆解报告", desc: "腾讯文档 / 飞书文档链接", src: "" },
+              { type: "doc", name: "文档占位②：XX玩法机制分析", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位③：竞品分析报告", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位④：玩家调研分析", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位⑤：版本更新评析", desc: "点击跳转在线文档", src: "" },
+            ]
+          },
+        ],
+      },
+
+      /* ============ ✏️ 3D建模 ============ */
+      "model": {
+        title: "3D建模作品",
+        sub: "作品视频 · 渲染图 · 制作说明",
+        blocks: [
+          {
+            name: "作品展示视频", items: [
+              { type: "video", title: "视频占位①：XX模型展示", src: "" },   // ✏️ src 填B站视频链接
+              { type: "video", title: "视频占位②：XX建模过程", src: "" },
+              { type: "video", title: "视频占位③：XX场景演示", src: "" },
+              { type: "video", title: "视频占位④：XX渲染动画", src: "" },
+              { type: "video", title: "视频占位⑤：作品集混剪", src: "" },
+            ]
+          },
+          {
+            name: "渲染图 / 工作截图", items: [
+              { type: "img", cap: "渲染图占位①", src: "" },
+              { type: "img", cap: "渲染图占位②", src: "" },
+              { type: "img", cap: "渲染图占位③", src: "" },
+              { type: "img", cap: "渲染图占位④", src: "" },
+              { type: "img", cap: "线框图 / 制作过程占位⑤", src: "" },
+            ]
+          },
+          {
+            name: "制作说明文档", items: [
+              { type: "doc", name: "文档占位①：XX模型制作流程说明", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位②：XX作品设计思路", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位③：制作心得总结", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位④：", desc: "", src: "" },
+              { type: "doc", name: "文档占位⑤：", desc: "", src: "" },
+            ]
+          },
+        ],
+      },
+
+      /* ============ ✏️ PPT模板（截图预览 + 下载双占位）============ */
+      "ppt": {
+        title: "PPT 模板制作",
+        sub: "模板预览 · 源文件下载",
+        blocks: [
+          {
+            name: "模板预览图", items: [
+              { type: "img", cap: "PPT预览占位①：封面页效果", src: "" },
+              { type: "img", cap: "PPT预览占位②：目录页效果", src: "" },
+              { type: "img", cap: "PPT预览占位③：内容页效果", src: "" },
+              { type: "img", cap: "PPT预览占位④：图表页效果", src: "" },
+              { type: "img", cap: "PPT预览占位⑤：结尾页效果", src: "" },
+            ]
+          },
+          {
+            name: "PPT 作品 · 在线预览（PDF）", items: [
+              { type: "doc", name: "模板占位①：XX风格模板", desc: "PDF 在线预览 · 不可下载", src: "" },  // ✏️ src 填PDF链接（本地写 "files/xxx.pdf" 或在线文档链接）
+              { type: "doc", name: "模板占位②：XX主题模板", desc: "PDF 在线预览 · 不可下载", src: "" },
+              { type: "doc", name: "模板占位③：XX场合模板", desc: "PDF 在线预览 · 不可下载", src: "" },
+              { type: "doc", name: "模板占位④：", desc: "PDF 在线预览 · 不可下载", src: "" },
+              { type: "doc", name: "模板占位⑤：", desc: "PDF 在线预览 · 不可下载", src: "" },
+            ]
+          },
+
+
+        ],
+      },
+
+      /* ============ ✏️ 文案策划 ============ */
+      "copy": {
+        title: "文案策划",
+        sub: "策划方案 · 文案作品",
+        blocks: [
+          {
+            name: "策划方案文档", items: [
+              { type: "doc", name: "文档占位①：XX活动策划案", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位②：XX产品文案", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位③：社媒运营文案合集", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位④：", desc: "点击跳转在线文档", src: "" },
+              { type: "doc", name: "文档占位⑤：", desc: "点击跳转在线文档", src: "" },
+            ]
+          },
+        ],
+      },
+
+      /* ============================================================
+         ✏️ 未来新增类型模板（取消注释并修改即可使用）
+         "newtype": {
+           title: "新类型名称",
+           sub: "一句话副标题",
+           blocks: [
+             { name: "区块名", items: [
+               {type:"img",  cap:"图片说明", src:""},
+               {type:"video", title:"视频标题", src:""},
+               {type:"doc",  name:"文档名", desc:"说明", src:""},
+               {type:"file", name:"文件名", desc:"说明", src:""},
+             ]},
+           ],
+         },
+         ============================================================ */
+    };
+
+    // ====================== 以下为渲染逻辑，不用改 ======================
+    const cat = new URLSearchParams(location.search).get('cat') || 'game';
+    const data = CATALOG[cat];
+
+    if (!data) {
+      document.getElementById('content').innerHTML = '<p style="color:#8fa3c0">未找到该分类，请检查链接。</p>';
+    } else {
+      document.title = data.title + ' | 作品详情';
+      document.getElementById('pageTitle').textContent = data.title;
+      document.getElementById('pageSub').textContent = data.sub;
+
+      document.getElementById('content').innerHTML = data.blocks.map(b => `
+      <h2 class="sec-title">${b.name}<span class="hint">共 ${b.items.length} 项</span></h2>
+      ${b.items.every(i => i.type === 'img') ? renderImgGrid(b.items) : ''}
+      ${b.items.every(i => i.type === 'video') ? renderVideos(b.items) : ''}
+      ${b.items.every(i => i.type === 'doc' || i.type === 'file') ? renderFiles(b.items) : ''}
+    `).join('');
+    }
+
+    function renderImgGrid(items) {
+      return `<div class="img-grid">` + items.map(i => `
+      <div class="img-item" onclick="zoom('${i.src || ''}')">
+        ${i.src ? `<img src="${i.src}" alt="${i.cap}">` : `<div class="icon">🖼️</div><div class="cap">${i.cap}</div>`}
+      </div>`).join('') + `</div>`;
+    }
+    function renderVideos(items) {
+      return `<div class="video-list">` + items.map(i => `
+      <div class="video-item">
+        <div class="vcover">🎬</div>
+        <div class="vinfo"><h4>${i.title}</h4><a href="${i.src || '#'}" ${i.src ? 'target="_blank"' : ''}>▶ 观看视频</a></div>
+      </div>`).join('') + `</div>`;
+    }
+    function renderFiles(items) {
+      return `<div class="file-list">` + items.map(i => {
+        const isDoc = i.type === 'doc';
+        return `<div class="file-item">
+        <div class="fname"><span class="fico">${isDoc ? '📄' : '📦'}</span>
+          <span>${i.name}<small>${i.desc}</small></span></div>
+        <a class="fbtn" href="${i.src || '#'}" ${i.src ? (isDoc ? 'target="_blank"' : 'download') : ''}>
+          ${isDoc ? '查看 →' : '下载 ↓'}</a>
+      </div>`;
+      }).join('') + `</div>`;
+    }
+    function zoom(src) {
+      if (!src) return;   // 占位空图点击无反应
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+  </script>
+
+</body>
+
+</html>
